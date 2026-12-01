@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Petualangan Kancil – IPA Kelas 9</title>
+<style>
+:root{--bg:#e8f6ff;--card:#fff;--tx:#1d2b3a;--ac:#ff8a00;--ok:#1fa35b;--no:#d93636;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1b2a;--card:#1b2a3d;--tx:#eaf2fb}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:"Trebuchet MS",Verdana,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}
+.w{max-width:860px;margin:0 auto;padding:10px}
+.card{background:var(--card);border-radius:20px;padding:16px;box-shadow:0 8px 0 rgba(0,0,0,.12),0 14px 28px rgba(0,0,0,.15);margin:10px 0}
+h1{margin:0 0 6px;font-size:1.7rem;text-align:center;color:var(--ac);text-shadow:0 2px 0 rgba(0,0,0,.15)}
+input[type=text]{width:100%;padding:12px;border-radius:12px;border:2px solid #9ab;font-size:1rem;margin:5px 0;background:var(--card);color:var(--tx)}
+.btn{background:linear-gradient(#ffb340,#ff8a00);color:#fff;border:0;border-radius:14px;padding:12px 22px;font-size:1.05rem;font-weight:700;cursor:pointer;box-shadow:0 5px 0 #b45f00;margin:6px 4px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #b45f00}.btn:disabled{opacity:.5}
+.hud{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-weight:700}
+.hud span{background:var(--card);padding:6px 12px;border-radius:999px;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+#sc{height:250px;border-radius:22px;overflow:hidden;position:relative;background:linear-gradient(#69c8ff 0,#c6f0ff 45%,#8be0a0 45%,#4aa86a 60%,#2a9fd6 60%,#0b6aa8 100%);box-shadow:0 8px 0 rgba(0,0,0,.2);border:4px solid #fff}
+#sc:before{content:"☀️";position:absolute;right:14px;top:6px;font-size:44px;filter:drop-shadow(0 0 14px #ffd54a)}
+#st{position:absolute;left:0;bottom:0;height:100%;display:flex;transition:transform .7s ease}
+.it{width:100px;flex:none;position:relative}
+.cr{position:absolute;bottom:14px;left:0;width:100px;text-align:center;font-size:84px;line-height:1;filter:drop-shadow(0 8px 4px rgba(0,0,0,.35));transform:scaleX(-1);transition:.3s}
+.cr.ch{transform:scaleX(-1) scale(1.35) rotate(-12deg);filter:drop-shadow(0 0 14px red)}
+.bk{position:absolute;bottom:0;left:0;width:100px;height:100%;font-size:50px;text-align:center;padding-top:110px;background:linear-gradient(#8be0a0 45%,#c98d4a 60%)}
+#k{position:absolute;bottom:86px;font-size:70px;line-height:1;z-index:3;transition:left .6s ease,opacity .3s;filter:drop-shadow(0 8px 3px rgba(0,0,0,.4))}
+#k.j{animation:jp .6s}@keyframes jp{50%{transform:translateY(-70px) rotate(-12deg)}}
+#k.d{animation:dn .7s infinite}@keyframes dn{50%{transform:translateY(-60px) rotate(15deg) scale(1.2)}}
+#k.h{opacity:0}
+.q{font-size:1.08rem;line-height:1.5}.bd{display:inline-block;background:#6a5cff;color:#fff;border-radius:8px;padding:2px 10px;font-size:.8rem;margin-bottom:6px}
+.o{display:block;width:100%;text-align:left;padding:10px 12px;margin:6px 0;border-radius:12px;border:2px solid #9ab;background:var(--card);color:var(--tx);font-size:1rem;cursor:pointer}
+.o.on{background:#ffe3a6;border-color:var(--ac);color:#222}
+#mt{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;touch-action:none}
+#mt svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#mt .ch{position:relative;padding:8px 10px;border:2px solid #9ab;border-radius:10px;margin:4px 0;cursor:pointer;font-size:.95rem}
+#mt .ch.on{background:#ffe3a6;border-color:var(--ac);color:#222}
+#mt .ch:before{content:"";position:absolute;left:-9px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#6a5cff}
+#hd{position:absolute;right:-24px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:var(--ac);cursor:grab;border:3px solid #fff;box-shadow:0 0 0 2px var(--ac)}
+#fb{min-height:26px;font-weight:700;margin-top:6px}
+#tt{position:fixed;left:50%;top:30%;transform:translateX(-50%);background:#6a5cff;color:#fff;padding:16px 28px;border-radius:20px;font-size:1.5rem;font-weight:700;z-index:9;display:none;text-align:center}
+.cf{position:fixed;top:-30px;font-size:28px;animation:fl 3s linear forwards;z-index:8}@keyframes fl{to{transform:translateY(110vh) rotate(360deg)}}
+#cert{border:10px double #c28a00;padding:24px;text-align:center;background:#fffbea;color:#3a2a00;border-radius:12px}
+#cert h2{font-size:2rem;margin:0;color:#b36b00}#cert .nm{font-size:2rem;font-weight:700;border-bottom:3px solid #c28a00;display:inline-block;padding:0 20px;margin:8px 0}
+.hide{display:none}
+@page{size:A4 landscape;margin:10mm}
+@media print{body *{visibility:hidden}#cert,#cert *{visibility:visible}#cert{position:absolute;left:0;top:0;width:100%}}
+</style></head><body><div class="w">
+<div id="s0" class="card"><h1>🐾 Petualangan Kancil 🐊</h1>
+<p style="text-align:center">Bantu Kancil menyeberangi sungai dengan melompati <b>50 buaya</b>! Jawab soal IPA kelas 9 dengan benar. Jawaban salah = Kancil dimakan buaya (nyawa cadangan ❤️ × 5).</p>
+<p style="text-align:center;font-size:.9rem">Materi: Pertumbuhan &amp; Perkembangan, Sistem Koordinasi, Reproduksi, Homeostasis. 4 level: C1 Sangat Mudah → C4 Sulit.</p>
+<input type="text" id="nm" placeholder="Nama lengkap" maxlength="40"><input type="text" id="kl" placeholder="Kelas (contoh: 9A)" maxlength="10">
+<div style="text-align:center"><button class="btn" onclick="go()">🎮 Mulai Bermain</button></div></div>
+<div id="s1" class="hide"><div class="hud"><span id="hl"></span><span id="hv"></span><span id="hs"></span><span id="hp"></span></div>
+<div id="sc"><div id="st"></div></div>
+<div class="card"><div class="bd" id="bd"></div><div class="q" id="qt"></div><div id="qa"></div><div id="fb"></div>
+<div style="text-align:center"><button class="btn" id="bj" onclick="chk()">Jawab ✔</button></div></div></div>
+<div id="s2" class="hide"><div class="card" style="text-align:center"><h1 id="et"></h1><p id="ep" style="font-size:1.2rem"></p>
+<button class="btn" onclick="go()">🔄 Main Lagi</button><button class="btn hide" id="bp" onclick="window.print()">🖨️ Cetak Sertifikat</button></div>
+<div id="cert" class="hide"><div style="font-size:3rem">🏆</div><h2>SERTIFIKAT PENGHARGAAN</h2><p>Diberikan kepada</p><div class="nm" id="cn"></div><p id="cc"></p>
+<p>yang berhasil membantu Kancil menyeberangi sungai melewati 50 buaya<br>pada Game Interaktif IPA Kelas 9 SMP<br><small>(Pertumbuhan &amp; Perkembangan, Sistem Koordinasi, Reproduksi, Homeostasis)</small></p>
+<p style="font-size:1.5rem">Skor Akhir: <b id="cs"></b> / 100</p><p id="cd"></p></div></div>
+<div id="tt"></div></div>
+<script>
+const J=["Dendrit","Akson","Retina","Koklea","Ovarium","Testis","Insulin","Glukagon","Plasenta","Kelenjar adrenal","Pupa","Meristem apikal"];
+const T={pg:"Pilihan Ganda",is:"Isian Singkat",pk:"Pilihan Ganda Kompleks",jd:"Menjodohkan – tarik garis ke jawaban",bs:"Benar / Salah"};
+const P=(q,o,a,l)=>({t:"pg",q,o,a,l}),I=(q,a,l)=>({t:"is",q,a,l}),K=(q,o,a,l)=>({t:"pk",q,o,a,l}),M=(q,a,l)=>({t:"jd",q,a,l}),B=(q,a,l)=>({t:"bs",q,a,l});
+const Q=[
+P("Proses pertambahan ukuran, tinggi, berat, volume, dan jumlah sel yang dapat diukur disebut ....",["Adaptasi","Pertumbuhan","Perkembangan","Metamorfosis"],1,0),
+P("Hormon reproduksi laki-laki yang berperan dalam ciri seksual sekunder dan produksi sperma adalah ....",["Estrogen","Progesteron","Testosteron","Insulin"],2,0),
+P("Zigot → Morula → Blastula → Gastrula → Embrio → Janin. Embrio mulai disebut janin setelah berusia ....",["2 minggu","4 minggu","8 minggu","12 bulan"],2,1),
+P("Bagian neuron yang menerima impuls dari sel saraf lain dan meneruskannya ke badan sel adalah ....",["Akson","Dendrit","Sinapsis","Selubung mielin"],1,1),
+P("Bagian mata yang memiliki reseptor penglihatan adalah ....",["Kornea","Iris","Retina","Pupil"],2,1),
+P("Tinggi tanaman kacang hijau yang diukur tiap dua hari bertambah dari 5 cm menjadi 12 cm. Peristiwa ini contoh ....",["Perkembangan","Pertumbuhan","Adaptasi","Reproduksi"],1,2),
+P("Tangan tidak sengaja menyentuh benda panas lalu segera ditarik sebelum menyadari rasa panas. Respons ini disebut ....",["Gerak sadar","Gerak refleks","Gerak biasa","Gerak karena pertumbuhan"],1,2),
+P("Di lingkungan sangat dingin tubuh menggigil. Respons ini bertujuan ....",["Menurunkan suhu tubuh","Meningkatkan produksi panas tubuh","Menghentikan metabolisme","Mengurangi aliran darah ke semua organ secara permanen"],1,2),
+P("Tanaman kacang hijau A diberi cahaya cukup, tanaman B di tempat gelap (tanah dan air sama). B tumbuh lebih tinggi tetapi batangnya pucat dan lemah. Kesimpulan yang tepat:",["Cahaya tidak berpengaruh pada pertumbuhan","B tumbuh normal karena lebih tinggi","Kekurangan cahaya mengubah pertumbuhan dan menghambat pembentukan klorofil normal","A tidak tumbuh karena terkena cahaya"],2,3),
+P("Setelah makan kadar gula darah naik, pankreas menghasilkan insulin. Hubungan insulin dan homeostasis yang tepat:",["Insulin menaikkan gula darah dengan mengubah glikogen menjadi glukosa","Insulin membantu menurunkan gula darah sehingga keseimbangan terjaga","Insulin meningkatkan denyut jantung agar gula darah berkurang","Insulin menghentikan seluruh metabolisme"],1,3),
+I("Proses pertemuan sel sperma dan sel telur disebut ....",["fertilisasi","pembuahan"],0),
+I("Jaringan pada tumbuhan yang sel-selnya aktif membelah untuk pertumbuhan disebut jaringan ....",["meristem"],0),
+I("Pertumbuhan dapat diukur dengan angka, sedangkan perkembangan ditandai dengan bertambahnya ....",["kemampuan","kematangan"],1),
+I("Bagian telinga yang menangkap gelombang bunyi dari lingkungan adalah ....",["daun telinga","aurikula"],1),
+I("Proses pelepasan sel telur dari ovarium disebut ....",["ovulasi"],1),
+I("Memegang es batu terasa dingin karena reseptor pada kulit yang disebut ....",["termoreseptor","reseptor suhu"],2),
+I("Saat kekurangan cairan karena banyak berkeringat, tubuh meningkatkan rasa ....",["haus"],2),
+I("Menstruasi terjadi karena sel telur tidak dibuahi dan lapisan dinding rahim mengalami ....",["peluruhan","meluruh"],2),
+I("Penderita diabetes gula darahnya naik karena produksi insulin terganggu. Kelenjar penghasil insulin adalah ....",["pankreas"],3),
+I("Koklea seorang anak terganggu sehingga reseptor pendengaran tidak menerima getaran dengan baik. Pengiriman informasi suara menuju .... terganggu.",["otak"],3),
+K("Faktor INTERNAL yang memengaruhi pertumbuhan dan perkembangan tumbuhan:",["Genetik","Hormon","Intensitas cahaya matahari","Kelembapan lingkungan"],[0,1],0),
+K("Bagian-bagian neuron pada sel saraf:",["Dendrit","Akson","Selubung mielin","Alveolus"],[0,1,2],0),
+K("Pernyataan benar tentang metamorfosis sempurna:",["Memiliki empat tahap perkembangan","Terdiri atas telur, larva, pupa, imago","Bentuk larva sangat berbeda dengan dewasa","Tidak memiliki fase pupa"],[0,1,2],1),
+K("Pernyataan benar tentang fungsi bagian mata:",["Kornea membantu membiaskan cahaya yang masuk","Iris mengatur besar kecilnya pupil","Retina tempat terbentuknya bayangan yang diterima reseptor","Saraf optik menangkap gelombang bunyi"],[0,1,2],1),
+K("Bagian telinga yang berperan dalam pendengaran:",["Daun telinga","Membran timpani","Tulang pendengaran","Koklea"],[0,1,2,3],1),
+K("Saat berlari lama, respons tubuh yang tepat menjaga keseimbangan suhu:",["Mengeluarkan keringat","Meningkatkan penguapan keringat dari kulit","Menghentikan seluruh metabolisme","Mengatur pelepasan panas dari tubuh"],[0,1,3],2),
+K("Perubahan fisik remaja laki-laki saat pubertas:",["Suara menjadi lebih berat","Tumbuh rambut di wajah dan bagian tubuh tertentu","Produksi sperma mulai berlangsung","Mengalami menstruasi"],[0,1,2],2),
+K("Pernyataan benar tentang reproduksi manusia:",["Pembuahan terjadi di tuba fallopi","Sel telur dihasilkan ovarium","Zigot berkembang menjadi embrio","Implantasi terjadi di dalam ovarium"],[0,1,2],2),
+K("Pendaki mengalami hipotermia. Gejala/kondisi yang menunjukkan gangguan homeostasis suhu tubuh:",["Menggigil","Berbicara cadel","Bibir kebiruan","Suhu tubuh jauh di atas normal"],[0,1,2],3),
+K("Setelah makan karbohidrat gula darah naik. Pernyataan benar tentang pengaturannya:",["Pankreas menghasilkan insulin","Insulin membantu mengubah glukosa menjadi glikogen","Saat gula darah turun, glukagon membantu menaikkannya","Glukagon mengubah glukosa menjadi glikogen untuk menurunkan gula darah"],[0,1,2],3),
+M("Bagian neuron yang menerima impuls dari sel saraf lain menuju badan sel.",0,0),
+M("Organ reproduksi wanita penghasil sel telur serta hormon estrogen dan progesteron.",4,0),
+M("Bagian telinga dalam yang memiliki reseptor pendengaran untuk menerima getaran suara.",3,1),
+M("Tahap metamorfosis sempurna ketika terjadi perubahan bentuk tubuh sebelum menjadi dewasa.",10,1),
+M("Jaringan pada ujung akar dan batang yang berperan dalam pertumbuhan memanjang tumbuhan.",11,1),
+M("Hormon yang membantu menurunkan kadar gula darah setelah makan.",6,2),
+M("Hormon yang membantu meningkatkan kadar gula darah yang terlalu rendah.",7,2),
+M("Organ penghasil sperma dan hormon testosteron.",5,2),
+M("Organ penghubung ibu dan embrio untuk pertukaran oksigen, nutrisi, dan sisa metabolisme.",8,3),
+M("Saat situasi menegangkan jantung berdetak cepat karena hormon adrenalin dari kelenjar ....",9,3),
+B("Pertumbuhan adalah bertambahnya ukuran tubuh yang dapat diukur, sedangkan perkembangan adalah bertambahnya kemampuan dan kematangan fungsi tubuh.",true,0),
+B("Hormon estrogen dan progesteron berperan dalam perkembangan seksual sekunder perempuan.",true,0),
+B("Pada metamorfosis tidak sempurna, serangga mengalami empat tahap: telur, larva, pupa, dan dewasa.",false,1),
+B("Neuron sensoris menghantarkan impuls dari organ sensor menuju pusat saraf.",true,1),
+B("Saluran Eustachius membantu menyeimbangkan tekanan udara pada kedua sisi membran timpani.",true,1),
+B("Menyentuh benda panas lalu tangan langsung ditarik adalah gerak refleks yang melibatkan koordinasi sistem saraf.",true,2),
+B("Saat dehidrasi, tubuh menjaga keseimbangan cairan dengan meningkatkan pengeluaran urine.",false,2),
+B("Sel telur yang dibuahi sperma di tuba fallopi menjadi zigot, berkembang menjadi embrio, lalu mengalami implantasi di uterus.",true,2),
+B("Berolahraga di terik matahari lalu banyak berkeringat adalah mekanisme homeostasis untuk membantu menurunkan suhu tubuh.",true,3),
+B("Saat gula darah menurun, pankreas menghasilkan insulin untuk mengubah glukosa menjadi glikogen sehingga gula darah naik.",false,3)];
+const LN=["Level 1 – Sangat Mudah (C1)","Level 2 – Mudah (C2)","Level 3 – Sedang (C3)","Level 4 – Sulit (C4)"];
+const $=i=>document.getElementById(i),W=100;
+let O,ix,pos,lv,sc,tr,busy,sel,AC;
+function tone(f,t,d,ty,v){AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime+t;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(v||.2,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(AC.destination);o.start(n);o.stop(n+d)}
+const seq=(a,ty,d,g)=>a.forEach((f,i)=>f&&tone(f,i*g,d,ty));
+const sOK=()=>seq([523,659,784,1047],"triangle",.3,.11),sNO=()=>seq([330,247,185,110],"sawtooth",.35,.16),sWIN=()=>seq([523,523,523,659,784,659,784,1047,0,784,1047,1319,1568],"square",.3,.17);
+function go(){const n=$("nm").value.trim(),k=$("kl").value.trim();if(!n||!k){alert("Isi nama dan kelas dulu ya!");return}
+ O=[];for(let l=0;l<4;l++)O.push(...Q.filter(q=>q.l==l).sort(()=>Math.random()-.5));
+ ix=0;pos=0;lv=5;sc=0;tr=0;busy=false;tone(1,0,.01,"sine",.001);
+ $("s0").classList.add("hide");$("s2").classList.add("hide");$("s1").classList.remove("hide");$("cert").classList.add("hide");
+ let h='<div class="it"><div class="bk">🌴</div></div>';for(let i=0;i<50;i++)h+=`<div class="it"><div class="cr" id="c${i+1}">🐊</div></div>`;
+ h+='<div class="it"><div class="bk">🏡<br>🌳</div></div><div id="k">🦌</div>';$("st").innerHTML=h;
+ $("st").style.width=52*W+"px";place(0);hud();show();
+}
+function place(i){$("k").style.left=i*W+10+"px";$("st").style.transform=`translateX(${$("sc").clientWidth/2-i*W-50}px)`}
+function hud(){$("hl").textContent="❤️".repeat(lv)+"🖤".repeat(5-lv);$("hs").textContent="⭐ Skor: "+sc;$("hp").textContent="🐊 "+pos+"/50";$("hv").textContent=LN[O[Math.min(ix,49)].l]}
+function toast(t){const e=$("tt");e.textContent=t;e.style.display="block";setTimeout(()=>e.style.display="none",1600)}
+function show(){const q=O[ix];tr=0;sel=null;$("fb").textContent="";$("bj").disabled=false;
+ if(ix==0||O[ix-1].l!=q.l)toast("🏁 "+LN[q.l]);
+ $("bd").textContent=`Soal ${ix+1}/50 · ${T[q.t]}`;let h="";
+ if(q.t=="pg"||q.t=="pk")h=q.o.map((o,i)=>`<button class="o" data-i="${i}" onclick="tg(this,${q.t=="pk"})">${"ABCD"[i]}. ${o}</button>`).join("");
+ if(q.t=="pk")h='<small>Pilih semua jawaban yang benar</small>'+h;
+ if(q.t=="bs")h=`<button class="o" data-i="1" onclick="tg(this)">✅ Benar</button><button class="o" data-i="0" onclick="tg(this)">❌ Salah</button>`;
+ if(q.t=="is")h='<input type="text" id="ia" placeholder="Ketik jawabanmu..." autocomplete="off">';
+ if(q.t=="jd")h=`<div id="mt"><svg id="sv"><line id="ln" stroke="#ff8a00" stroke-width="4" stroke-linecap="round" x1="0" y1="0" x2="0" y2="0" visibility="hidden"/></svg><div style="position:relative;padding-right:14px">Tarik titik oranye ke jawaban yang tepat ➜<div id="hd"></div></div><div>${J.map((j,i)=>`<div class="ch" data-i="${i}" onclick="pick(${i})">${j}</div>`).join("")}</div></div>`;
+ $("qt").textContent=q.t=="jd"?q.q:q.q;$("qa").innerHTML=h;if(q.t=="jd")drag();hud()}
+function tg(b,m){if(!m)[...$("qa").querySelectorAll(".o")].forEach(x=>x.classList.remove("on"));b.classList.toggle("on")}
+function pick(i){sel=i;[...document.querySelectorAll("#mt .ch")].forEach(c=>c.classList.toggle("on",c.dataset.i==i));line()}
+function line(x,y){const m=$("mt"),r=m.getBoundingClientRect(),h=$("hd").getBoundingClientRect(),l=$("ln");let X=x,Y=y;
+ if(sel!=null){const c=m.querySelector(`.ch[data-i="${sel}"]`).getBoundingClientRect();X=c.left-r.left-3;Y=c.top+c.height/2-r.top}
+ if(X==null)return;l.setAttribute("x1",h.left+h.width/2-r.left);l.setAttribute("y1",h.top+h.height/2-r.top);l.setAttribute("x2",X);l.setAttribute("y2",Y);l.setAttribute("visibility","visible")}
+function drag(){const h=$("hd"),m=$("mt");let on=0;
+ h.onpointerdown=e=>{on=1;h.setPointerCapture(e.pointerId);sel=null;pick2()};
+ h.onpointermove=e=>{if(!on)return;const r=m.getBoundingClientRect();sel=null;pick2();line(e.clientX-r.left,e.clientY-r.top)};
+ h.onpointerup=e=>{on=0;const t=document.elementFromPoint(e.clientX,e.clientY),c=t&&t.closest(".ch");if(c)pick(+c.dataset.i);else{$("ln").setAttribute("visibility","hidden")}};
+ window.onresize=()=>{if(sel!=null)line()}}
+function pick2(){[...document.querySelectorAll("#mt .ch")].forEach(c=>c.classList.remove("on"))}
+function chk(){if(busy)return;const q=O[ix];let ok=false,g;
+ if(q.t=="pg"||q.t=="bs"){const b=$("qa").querySelector(".on");if(!b)return nt("Pilih satu jawaban dulu!");g=+b.dataset.i;ok=q.t=="bs"?(g==1)==q.a:g==q.a}
+ if(q.t=="pk"){g=[...$("qa").querySelectorAll(".on")].map(b=>+b.dataset.i).sort();if(!g.length)return nt("Pilih minimal satu jawaban!");ok=JSON.stringify(g)==JSON.stringify(q.a)}
+ if(q.t=="is"){g=$("ia").value.trim().toLowerCase();if(!g)return nt("Ketik jawabanmu dulu!");ok=q.a.some(k=>g.includes(k))}
+ if(q.t=="jd"){if(sel==null)return nt("Tarik garis ke salah satu jawaban!");ok=sel==q.a}
+ busy=true;$("bj").disabled=true;ok?right():wrong()}
+function nt(t){$("fb").textContent="⚠️ "+t;$("fb").style.color="#d98200"}
+const K_=()=>$("k");
+function right(){sOK();sc+=tr?1:2;$("fb").textContent="✅ Benar! Kancil melompat!";$("fb").style.color="var(--ok)";
+ pos++;hud();jump(pos);
+ setTimeout(()=>{ix++;if(pos>=50)return win();busy=false;show()},1300)}
+function jump(i){const k=K_();k.classList.add("j");place(i);setTimeout(()=>k.classList.remove("j"),650)}
+function wrong(){tr++;lv--;sNO();$("fb").textContent="❌ Salah! Kancil dimakan buaya!";$("fb").style.color="var(--no)";
+ const k=K_(),c=$("c"+(pos+1));jump(pos+1);
+ setTimeout(()=>{c.classList.add("ch");k.classList.add("h");c.textContent="🐊💥";hud()},650);
+ setTimeout(()=>{c.classList.remove("ch");c.textContent="🐊";if(lv<=0)return end(false);place(pos);k.classList.remove("h");
+  $("fb").textContent="❤️ Kancil hidup lagi (nyawa cadangan). Coba lagi soal ini!";busy=false;$("bj").disabled=false;
+  if(O[ix].t=="is")$("ia").select()},1900)}
+function win(){hud();place(51);const k=K_();setTimeout(()=>{k.classList.add("d");sWIN();setInterval(()=>sWIN(),3200);confetti()},700);
+ setTimeout(()=>end(true),2600)}
+function confetti(){for(let i=0;i<40;i++){const s=document.createElement("span");s.className="cf";s.textContent=["🎉","⭐","🎊","✨"][i%4];s.style.left=Math.random()*100+"vw";s.style.animationDelay=Math.random()*1.5+"s";document.body.appendChild(s);setTimeout(()=>s.remove(),5000)}}
+let wi;function end(w){const n=$("nm").value.trim(),k=$("kl").value.trim();$("s1").classList.add("hide");$("s2").classList.remove("hide");
+ $("et").textContent=w?"🎉 Selamat, "+n+"! Kancil Sampai di Seberang!":"😢 Kancil Kehabisan Nyawa";
+ $("ep").innerHTML=(w?"Kancil melompat kegirangan! ":"Kancil sudah melewati "+pos+" dari 50 buaya. ")+`<br>Skor total: <b>${sc}</b> / 100`;
+ $("bp").classList.toggle("hide",!w);$("cert").classList.toggle("hide",!w);
+ if(w){$("cn").textContent=n;$("cc").textContent="Kelas "+k;$("cs").textContent=sc;$("cd").textContent=new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});confetti();sWIN()}else sNO()}
+</script></body></html>
